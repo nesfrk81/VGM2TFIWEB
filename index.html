@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a1028" />
+    <meta name="description" content="Extract YM2612 instrument patches from Mega Drive VGM/VGZ files as TFI" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <title>VGM2TFI Web</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <div>
+          <h1>VGM2TFI Web</h1>
+          <p class="header__subtitle">Rip YM2612 instruments from Mega Drive VGM/VGZ files into TFI format.</p>
+        </div>
+        <button id="install-btn" type="button" class="btn" hidden>Install app</button>
+      </header>
+
+      <main class="main">
+        <section class="panel">
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Choose VGM, VGZ, or ZIP files">
+            <p class="drop-zone__title">Drop VGM, VGZ, or ZIP files here</p>
+            <p class="drop-zone__hint">ZIP archives with many rips are supported. All processing happens locally in your browser.</p>
+          </div>
+
+          <div class="actions">
+            <label class="btn">
+              Choose files
+              <input id="file-input" type="file" accept=".vgm,.vgz,.zip,application/zip,application/x-zip-compressed,application/octet-stream" multiple hidden />
+            </label>
+            <label class="btn">
+              Choose folder
+              <input id="folder-input" type="file" accept=".vgm,.vgz" webkitdirectory hidden />
+            </label>
+          </div>
+        </section>
+
+        <aside id="banner" class="banner" hidden></aside>
+
+        <section class="panel">
+          <h2 class="panel__title">Results</h2>
+          <div id="file-list" class="file-list">
+            <p class="file-list__empty">Processed files will appear here.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Based on
+          <a href="https://gitlab.com/consolethinks/vgm2tfi" target="_blank" rel="noreferrer">vgm2tfi</a>
+          by Shiru / Consolethinks. TFI format for TFM Music Maker and compatible tools.
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
